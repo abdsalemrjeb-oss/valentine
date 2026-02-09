@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 340px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 22px;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    height: 160px;
+    position: relative;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    user-select: none;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #noBtn {
+    background: #ddd;
+    color: #555;
+    left: 20%;
+    top: 90px;
+  }
+
+  .result {
+    display: none;
+    margin-top: 20px;
+  }
+
+  .result img {
+    width: 200px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Nadouta 💕<br>Will you be my Valentine?</h1>
+
+  <div class="buttons" id="area">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😈</button>
+  </div>
+
+  <div class="result" id="result">
+    <h1>YAAAY!!! 🎉💘</h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const area = document.getElementById("area");
+
+  function moveButton() {
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // الهاتف
+  noBtn.addEventListener("touchstart", moveButton);
+  area.addEventListener("touchstart", moveButton);
+
+  // الكمبيوتر
+  noBtn.addEventListener("mouseenter", moveButton);
+
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("area").style.display = "none";
+    document.getElementById("result").style.display = "block";
+  });
+</script>
+
+</body>
+</html>
